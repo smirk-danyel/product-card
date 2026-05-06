@@ -1,0 +1,290 @@
+/* Beige & white theme, frosted cards, float + button hover */
+:root {
+    --beige: #e8dfd2;
+    --beige-deep: #d9cbb8;
+    --white: #ffffff;
+    --white-soft: #faf8f5;
+    --ink: #2c2620;
+    --ink-muted: #6b6258;
+    --accent: #5c4d3f;
+    --accent-hover: #3d3329;
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --shadow-soft: rgba(44, 38, 32, 0.08);
+    --shadow-lift: rgba(44, 38, 32, 0.14);
+    --radius: 12px;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background-color: var(--beige);
+    background-image:
+        radial-gradient(ellipse 100% 80% at 50% 0%, var(--white-soft) 0%, transparent 55%),
+        linear-gradient(165deg, var(--beige) 0%, var(--beige-deep) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid rgba(44, 38, 32, 0.08);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.logo:hover {
+    color: var(--accent-hover);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+}
+
+.nav a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.main {
+    flex: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    width: 100%;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 0 0.5rem;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 0.5rem;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    color: var(--ink);
+    margin: 0 0 0.65rem;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.tagline {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    max-width: 32rem;
+    margin: 0 auto;
+    line-height: 1.55;
+}
+
+#product-container.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.card {
+    text-align: left;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 2px 4px var(--shadow-soft),
+        0 12px 28px -8px var(--shadow-soft);
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow:
+        0 8px 16px var(--shadow-soft),
+        0 28px 48px -12px var(--shadow-lift);
+}
+
+.card-image-wrap {
+    position: relative;
+    background: rgba(255, 255, 255, 0.5);
+    aspect-ratio: 1;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-badge {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--accent);
+    padding: 0.35rem 0.5rem;
+    border-radius: 4px;
+}
+
+.card-body {
+    padding: 1.1rem 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.card-body h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+}
+
+.card-meta {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.card-condition {
+    margin: 0.15rem 0 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    flex: 1;
+}
+
+.card-price {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-hover);
+}
+
+.card-stock {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+}
+
+.btn-order {
+    margin-top: auto;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: none;
+    background: var(--accent);
+    color: var(--white);
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition:
+        background 0.22s ease,
+        color 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.btn-order:hover {
+    background: var(--accent-hover);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(44, 38, 32, 0.22);
+}
+
+.btn-order:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(44, 38, 32, 0.15);
+}
+
+.site-footer {
+    margin-top: auto;
+    padding: 1.25rem 1.25rem 1.75rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    background: var(--white-soft);
+    border-top: 1px solid rgba(44, 38, 32, 0.08);
+}
+
+.site-footer p {
+    margin: 0 auto;
+    max-width: 36rem;
+    line-height: 1.55;
+}
+
+.site-footer strong {
+    color: var(--ink);
+    font-weight: 600;
+}
